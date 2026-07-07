@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+
+# Output files
+*.xlsx
+*.log
+
+# Database credentials (never push these)
+config.py
+secrets.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documents folder (PDFs — usually too large for GitHub)
+documents/
