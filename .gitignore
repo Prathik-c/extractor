@@ -19,3 +19,5 @@ Thumbs.db
 
 # Documents folder (PDFs — usually too large for GitHub)
 documents/
+
+config.py

@@ -6,6 +6,7 @@ import requests
 import psycopg2
 from datetime import datetime
 import mysql.connector
+from config import POSTGRES_PASSWORD, MYSQL_PASSWORD
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "mistral:7b"
@@ -15,7 +16,7 @@ postgres_CONFIG = {
     "port": 5432,
     "dbname": "calibration_db",
     "user": "postgres",
-    "password": "Bigbang@12"
+    "password": POSTGRES_PASSWORD
 }
 
 MYSQL_CONFIG = {
@@ -23,7 +24,7 @@ MYSQL_CONFIG = {
     "port": 3306,
     "database": "calibration_db",
     "user": "root",
-    "password": "Bigbang@12"
+    "password":  MYSQL_PASSWORD
 }
 
 PROMPT_TEMPLATE = """You are an information extraction system for calibration certificates.
