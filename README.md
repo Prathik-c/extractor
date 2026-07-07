@@ -1,11 +1,11 @@
-# 🗂️ Extrator
+#  Extrator
 ### Calibration Certificate Data Extraction Pipeline
 
 > Automatically extracts structured metadata from calibration certificate PDFs using a **locally hosted LLM (mistral:7b via Ollama)** and stores results in **PostgreSQL** and/or **MySQL** — fully offline, no API keys needed.
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 - [Overview](#overview)
 - [How It Works](#how-it-works)
 - [System Requirements](#system-requirements)
@@ -21,20 +21,20 @@
 
 ---
 
-## 🔍 Overview
+##  Overview
 
 Extrator scans a folder of calibration certificate PDFs, extracts key fields using semantic LLM inference, and pushes structured records into a local database. It handles varying label conventions across different calibration labs — matching fields by **meaning**, not exact label text.
 
 **Key features:**
-- 🤖 Local LLM inference via Ollama — no internet, no API costs
-- 📄 Supports PDF, DOCX, and DOC input files
-- 🗄️ Push to PostgreSQL, MySQL, or both simultaneously
-- 🔁 Idempotent — re-running on the same file **updates** the row, never duplicates
-- 🔗 Normalized schema — certificates and master equipment in separate linked tables
+-  Local LLM inference via Ollama — no internet, no API costs
+-  Supports PDF, DOCX, and DOC input files
+-  Push to PostgreSQL, MySQL, or both simultaneously
+-  Idempotent — re-running on the same file **updates** the row, never duplicates
+-  Normalized schema — certificates and master equipment in separate linked tables
 
 ---
 
-## ⚙️ How It Works
+##  How It Works
 
 ```
 PDF / DOCX / DOC
@@ -59,7 +59,7 @@ PDF / DOCX / DOC
 
 ---
 
-## 💻 System Requirements
+##  System Requirements
 
 | Requirement | Minimum |
 |---|---|
@@ -73,7 +73,7 @@ PDF / DOCX / DOC
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ### 1. Clone the Repository
 
@@ -112,7 +112,7 @@ openpyxl>=3.1.0
 
 ---
 
-## 🦙 Ollama Setup
+##  Ollama Setup
 
 Ollama runs the LLM **locally** on your machine. No internet connection is needed after the initial model download.
 
@@ -126,7 +126,7 @@ Download from **https://ollama.com/download** and run the installer.
 ollama pull mistral:7b
 ```
 
-> ⚠️ This downloads ~4.1 GB. Run once — the model is cached and reused on every run.
+>  This downloads ~4.1 GB. Run once — the model is cached and reused on every run.
 
 ### 3. Start Ollama
 
@@ -134,11 +134,11 @@ ollama pull mistral:7b
 ollama serve
 ```
 
-> ℹ️ Ollama must be running before you run the pipeline. It listens on `http://localhost:11434`. On Windows it may auto-start in the system tray after installation.
+>  Ollama must be running before you run the pipeline. It listens on `http://localhost:11434`. On Windows it may auto-start in the system tray after installation.
 
 ---
 
-## 🗄️ Database Setup
+##  Database Setup
 
 ### PostgreSQL
 
@@ -157,7 +157,7 @@ ollama serve
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 Open `FileReader.py` and update the database credentials near the top of the file:
 
@@ -181,7 +181,7 @@ MYSQL_CONFIG = {
 
 ---
 
-## ▶️ Usage
+##  Usage
 
 ```bash
 # Single file → PostgreSQL (default)
@@ -213,7 +213,7 @@ python FileReader.py "path/to/calibration_folder" both
 
 ---
 
-## 🗂️ Database Schema
+##  Database Schema
 
 ### `certificates` table — one row per calibration certificate
 
@@ -251,11 +251,11 @@ Linked to `certificates` via `certificate_id` (foreign key).
 | `valid_upto` | Expiry date of equipment's calibration |
 | `nabl_cert_no` | NABL accreditation number |
 
-> 🔁 **Duplicate prevention:** `ulr_no` is the unique key. Running the pipeline on the same file twice **updates** the existing row — it never inserts a duplicate.
+>  **Duplicate prevention:** `ulr_no` is the unique key. Running the pipeline on the same file twice **updates** the existing row — it never inserts a duplicate.
 
 ---
 
-## 👁️ Viewing Data
+##  Viewing Data
 
 ### pgAdmin (PostgreSQL)
 
@@ -288,7 +288,7 @@ Connect to `localhost` → expand `calibration_db` → right-click `certificates
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 extrator/
@@ -300,7 +300,7 @@ extrator/
 
 ---
 
-## 🛠️ Troubleshooting
+##  Troubleshooting
 
 | Problem | Solution |
 |---|---|
@@ -313,9 +313,6 @@ extrator/
 
 ---
 
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
 
 ---
 
